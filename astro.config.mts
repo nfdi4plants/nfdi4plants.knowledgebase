@@ -150,10 +150,11 @@ export default defineConfig({
                 label: "ARC Guides",
                 collapsed: true,
                 items: [
+                  "guides/reusing-isa-metadata",
                   {
-                    autogenerate: {
-                      directory: "guides",
-                    },
+                    label: "Collaborating on an ARC with branches",
+                    collapsed: true,
+                    items: [{ autogenerate: { directory: "guides/collaborating-with-branches" } }],
                   },
                 ],
               },
