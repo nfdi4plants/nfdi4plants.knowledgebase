@@ -12,7 +12,6 @@ import { Steps } from '@astrojs/starlight/components';
 import Icons from '@components/arcitisa/Icons';
 
 import BranchCreate from '@kb/arcitisa/functions/branch-create.mdx'
-import BranchSwitch from '@kb/arcitisa/functions/branch-switch.mdx'
 import ARCitISACommit from '@kb/arcitisa/functions/commit.mdx'
 
 ## Create your branch
@@ -28,17 +27,3 @@ Make sure you are on `main`, then create your branch:
 Annotate, add data and save as usual. Save often with a short message, and upload your branch regularly. Uploading also serves as a backup.
 
 <ARCitISACommit />
-
-- The first upload of a new branch creates it on the DataHUB as well. After that, the `Version Control` menu <Icons.VersionControl /> shows `Tracking origin/<branch name>`.
-- To check your changes before saving, click a file under `Changes`. For text files, e.g. protocols in Markdown, `Git Diff` shows what changed. For `.xlsx` files it cannot show the differences.
-- To save only some of the changed files, select them and click `Save Selected Changes` <Icons.SaveSelectedChanges />.
-
-## Continue with the latest version
-
-After a merge, everyone's copy of `main` is outdated. Before you start a new task, switch to `main`, click `Download Changes` <Icons.DownloadChanges />, and create a new branch.
-
-<BranchSwitch />
-
-:::tip
-To look at someone else's work before it is merged, click `Fetch Changes` <Icons.FetchChanges /> and switch to their branch. Switch back to your own branch before you continue working.
-:::

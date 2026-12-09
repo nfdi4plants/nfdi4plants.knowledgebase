@@ -1,0 +1,46 @@
+---
+title: Resolve conflicts in a merge request
+authors:
+ - sabrina-zander
+lastUpdated: 2026-12-09
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+import MRConflict from '@images/datahub/datahub-merge-request-conflict.png'
+import MRResolveText from '@images/datahub/datahub-merge-request-resolve-text.png'
+
+If the merge request shows `Merge blocked` and `Merge conflicts must be resolved.`, the same file was changed on your branch and on `main` since you created the branch.
+What you can do depends on the type of file.
+
+### Text files (e.g. protocols in Markdown)
+
+<Steps>
+
+1. Click `Resolve conflicts` in the merge request.
+
+2. The DataHUB shows each conflict with both versions:
+
+    - `our changes` is the version on your branch. Click `Use ours` to keep it.
+    - `their changes` is the version on `main`. Click `Use theirs` to keep it.
+    - To combine both versions, switch to `Edit inline` and edit the text yourself.
+
+    <img src={MRResolveText.src} width="100%"/>
+
+3. Click `Commit to source branch`. The DataHUB saves the resolved file on your branch.
+
+4. Back in the merge request, click `Merge`.
+
+</Steps>
+
+### ISA metadata files (`.xlsx`)
+
+The `Changes` tab marks the affected file as `Conflict` and shows `No diff preview for this file type.` The merge request only offers `Resolve locally`: the conflict has to be resolved on a computer.
+
+<img src={MRConflict.src} width="80%"/>
+
+There are two ways to do this: [start over on a fresh branch](/nfdi4plants.knowledgebase/guides/collaborating-with-branches/40-conflicts#option-a-start-over-on-a-fresh-branch) or [bring `main` into your branch](/nfdi4plants.knowledgebase/guides/collaborating-with-branches/40-conflicts#option-b-bring-main-into-your-branch).
+
+:::caution
+Do not use `Rebase source branch` or `Set to auto-merge` to get around the conflict. Neither resolves it.
+:::

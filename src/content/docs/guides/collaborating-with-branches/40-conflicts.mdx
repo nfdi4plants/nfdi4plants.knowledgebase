@@ -12,6 +12,7 @@ import { Steps } from '@astrojs/starlight/components';
 import Icons from '@components/arcitisa/Icons';
 
 import ResolveConflicts from '@kb/arcitisa/functions/resolve-conflicts.mdx'
+import MRConflicts from '@kb/datahub/arc-features/datahub-arc-merge-request-conflicts.mdx'
 
 A conflict means that the same file was changed in two places. Where it shows up depends on where the two versions meet.
 
@@ -26,10 +27,9 @@ The best protection against conflicts is to [split the work by files](/nfdi4plan
 
 <ResolveConflicts />
 
-## In a merge request
+## In a merge request on the DataHUB
 
-- **Text files** (e.g. `README.md`, protocols in Markdown): resolve the conflict in the browser with `Resolve conflicts`, see [Merge a branch](/nfdi4plants.knowledgebase/datahub/arc-features/datahub-arc-merge-request#text-files-eg-protocols-in-markdown).
-- **ISA metadata files** (`.xlsx`): the DataHUB only shows `Resolve locally`. You have two options.
+<MRConflicts />
 
 ### Option A: start over on a fresh branch
 
