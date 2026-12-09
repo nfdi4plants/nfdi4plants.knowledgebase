@@ -1,0 +1,99 @@
+---
+title: Merge a branch (merge request)
+authors:
+ - sabrina-zander
+lastUpdated: 2026-12-09
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Icons from '@components/arcitisa/Icons';
+
+import MRBanner from '@images/datahub/datahub-merge-request-banner.png'
+import MRReady from '@images/datahub/datahub-merge-request-ready.png'
+import MRConflict from '@images/datahub/datahub-merge-request-conflict.png'
+import MRResolveText from '@images/datahub/datahub-merge-request-resolve-text.png'
+
+A merge request asks to bring the changes of one branch (e.g. `rnaseq-annotation`) into another branch (usually `main`).
+It is the place to review and discuss changes before they become part of the main version of the ARC.
+
+## Open a merge request
+
+<Steps>
+
+1. Upload your branch to the DataHUB first (e.g. with `Upload Changes` <Icons.UploadChanges /> in ARCitISA).
+
+2. Open your ARC in the DataHUB. Right after an upload, a banner `You pushed to <branch>` with a `Create merge request` button is shown. Click it and continue with step 4.
+
+    <img src={MRBanner.src} width="100%"/>
+
+3. Without the banner: navigate to `Code` > `Merge requests` in the [ARC panel](/nfdi4plants.knowledgebase/datahub/navigation-settings/datahub-arc-panel) and click `New merge request`. Select your branch as `Source branch` and `main` as `Target branch`, then click `Compare branches and continue`.
+
+4. The form `New merge request` shows which branch is merged into which (`From <branch> into main`). Add a `Title` and a short `Description` of what you changed.
+
+5. Optionally select a `Reviewer`, e.g. the person responsible for the ARC.
+
+6. At the bottom of the form, the tabs `Commits` and `Changes` list what will be merged. Click `Create merge request`.
+
+</Steps>
+
+## Review and merge
+
+<Steps>
+
+1. Open the merge request (`Code` > `Merge requests`). The tabs `Commits` and `Changes` list what was changed. For text files, e.g. protocols in Markdown, `Changes` shows added lines in green and removed lines in red.
+
+    :::tip
+    Changes in ISA metadata files (`.xlsx`) cannot be shown line by line in the DataHUB (`No diff preview for this file type`). To look at them, switch to the branch in ARCitISA (see [Switch to a branch](/nfdi4plants.knowledgebase/arcitisa/functions/branch-switch)).
+    :::
+
+2. Discuss open questions in the comments of the merge request.
+
+3. If the merge request shows `Ready to merge!`, click `Merge`.
+
+    - Leave `Delete source branch` checked, unless you want to keep working on this branch.
+    - The DataHUB runs automatic checks of the ARC first (`Merge request pipeline`). Wait until they are finished.
+
+    <img src={MRReady.src} width="80%"/>
+
+</Steps>
+
+## If the merge is blocked by conflicts
+
+If the merge request shows `Merge blocked` and `Merge conflicts must be resolved.`, the same file was changed on your branch and on `main` since you created the branch.
+What you can do depends on the type of file.
+
+### Text files (e.g. protocols in Markdown)
+
+<Steps>
+
+1. Click `Resolve conflicts` in the merge request.
+
+2. The DataHUB shows each conflict with both versions:
+
+    - `our changes` is the version on your branch. Click `Use ours` to keep it.
+    - `their changes` is the version on `main`. Click `Use theirs` to keep it.
+    - To combine both versions, switch to `Edit inline` and edit the text yourself.
+
+    <img src={MRResolveText.src} width="100%"/>
+
+3. Click `Commit to source branch`. The DataHUB saves the resolved file on your branch.
+
+4. Back in the merge request, click `Merge`.
+
+</Steps>
+
+### ISA metadata files (`.xlsx`)
+
+The `Changes` tab marks the affected file as `Conflict` and shows `No diff preview for this file type.` The merge request only offers `Resolve locally`: the conflict has to be resolved on a computer.
+
+<img src={MRConflict.src} width="80%"/>
+
+See [Collaborating on an ARC with branches](/nfdi4plants.knowledgebase/guides/collaborating-with-branches/40-conflicts#in-a-merge-request) for two ways to do this.
+
+:::caution
+Do not use `Rebase source branch` or `Set to auto-merge` to get around the conflict. Neither resolves it.
+:::
+
+:::note
+By default, `main` is a *protected* branch: members with the role *Developer* can push their own branches and open merge requests, but only *Maintainers* and *Owners* can merge into `main`. See [roles and permissions](/nfdi4plants.knowledgebase/datahub/working-together#roles-and-permissions).
+:::

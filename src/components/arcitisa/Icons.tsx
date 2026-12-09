@@ -15,7 +15,7 @@ function makeIcon(viewBox: string, d: string, label: string, transform?: string)
       role="img"
       aria-label={title ?? label}
       className={className}
-      style={{ display: "inline-block", verticalAlign: "-0.25em", transform }}
+      style={{ display: "inline-block", verticalAlign: "-0.25em", margin: 0, transform }}
     >
       <title>{title ?? label}</title>
       <path d={d} />
