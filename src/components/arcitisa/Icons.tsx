@@ -28,8 +28,6 @@ function makeIcon(viewBox: string, d: string, label: string, transform?: string)
 }
 
 const Icons = {
-  // fluent--branch-fork-24-regular
-  VersionControl: makeIcon("0 0 24 24", "M11 5.5a3.5 3.5 0 0 1-3 3.465V11.5h6.25a2.25 2.25 0 0 0 2.25-2.25v-.395A3.502 3.502 0 0 1 17.5 2a3.5 3.5 0 0 1 .5 6.965v.285A3.75 3.75 0 0 1 14.25 13H8v2.035a3.5 3.5 0 1 1-1.5.11v-6.29A3.502 3.502 0 0 1 7.5 2A3.5 3.5 0 0 1 11 5.5m-3.5 2a2 2 0 1 0 0-4a2 2 0 0 0 0 4m10 0a2 2 0 1 0 0-4a2 2 0 0 0 0 4m-8 11a2 2 0 1 0-4 0a2 2 0 0 0 4 0", "Version Control"),
   // fluent--table-column-insert-24-filled
   BuildingBlock: makeIcon("0 0 24 24", "M4.5 3.75v16.5a.75.75 0 0 1-1.5 0V3.75a.75.75 0 0 1 1.5 0M16 5.25C16 4.007 15.105 3 14 3h-4C8.895 3 8 4.007 8 5.25V8h8zM8 14.5v-5h8v5zM8 16v2.75c0 1.243.895 2.25 2 2.25h4c1.105 0 2-1.007 2-2.25V16zm13 4.25V3.75a.75.75 0 0 0-1.5 0v16.5a.75.75 0 0 0 1.5 0", "Add Building Block"),
   // fluent--table-add-24-filled
