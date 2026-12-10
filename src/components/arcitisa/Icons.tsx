@@ -1,4 +1,4 @@
-// Icons of the widget toolbar in ARCitISA.
+// Icons of the widget toolbar, the left sidebar and the Version Control menu in ARCitISA.
 // Source: nfdi4plants/ARCitISA, src/Components/src/Page/ArcFileEditor/Widgets.fs (widgetInfo).
 // The SVGs are Fluent UI System Icons (MIT), as bundled in ARCitISA's swate-components.css.
 
@@ -15,7 +15,7 @@ function makeIcon(viewBox: string, d: string, label: string, transform?: string)
       role="img"
       aria-label={title ?? label}
       className={className}
-      style={{ display: "inline-block", verticalAlign: "-0.25em", transform }}
+      style={{ display: "inline-block", verticalAlign: "-0.25em", margin: 0, transform }}
     >
       <title>{title ?? label}</title>
       <path d={d} />
@@ -39,6 +39,28 @@ const Icons = {
   // Template filter: "Filter Communities" button.
   // Source: ARCitISA src/Components/src/Composite/TemplateBrowser/TemplateFilter.fs -> Icons.Institution (src/Components/src/Primitive/Icons.fs)
   Institution: makeIcon("0 0 512 512", "M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208h32v208l-51.2 38.4C4.7 460.4 0 469.9 0 480c0 17.7 14.3 32 32 32h448c17.7 0 32-14.3 32-32c0-10.1-4.7-19.6-12.8-25.6L448 416V208h32c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208v208h-64V208zm-112 0v208h-64V208zm-112 0v208h-64V208zm80-112a32 32 0 1 1 0 64a32 32 0 1 1 0-64", "Communities"),
+  // Left sidebar and Version Control (Git) menu.
+  // Source: ARCitISA src/Electron/src/Renderer/App.fs (left sidebar) and src/Components/src/Page/GitSidebar/GitSidebar.fs
+  // fluent--branch-fork-24-regular
+  VersionControl: makeIcon("0 0 24 24", "M11 5.5a3.5 3.5 0 0 1-3 3.465V11.5h6.25a2.25 2.25 0 0 0 2.25-2.25v-.395A3.502 3.502 0 0 1 17.5 2a3.5 3.5 0 0 1 .5 6.965v.285A3.75 3.75 0 0 1 14.25 13H8v2.035a3.5 3.5 0 1 1-1.5.11v-6.29A3.502 3.502 0 0 1 7.5 2A3.5 3.5 0 0 1 11 5.5m-3.5 2a2 2 0 1 0 0-4a2 2 0 0 0 0 4m10 0a2 2 0 1 0 0-4a2 2 0 0 0 0 4m-8 11a2 2 0 1 0-4 0a2 2 0 0 0 4 0", "Version Control"),
+  // fluent--branch-fork-24-regular (same icon as Version Control)
+  CreateBranch: makeIcon("0 0 24 24", "M11 5.5a3.5 3.5 0 0 1-3 3.465V11.5h6.25a2.25 2.25 0 0 0 2.25-2.25v-.395A3.502 3.502 0 0 1 17.5 2a3.5 3.5 0 0 1 .5 6.965v.285A3.75 3.75 0 0 1 14.25 13H8v2.035a3.5 3.5 0 1 1-1.5.11v-6.29A3.502 3.502 0 0 1 7.5 2A3.5 3.5 0 0 1 11 5.5m-3.5 2a2 2 0 1 0 0-4a2 2 0 0 0 0 4m10 0a2 2 0 1 0 0-4a2 2 0 0 0 0 4m-8 11a2 2 0 1 0-4 0a2 2 0 0 0 4 0", "Create Branch"),
+  // fluent--arrow-download-24-regular
+  DownloadChanges: makeIcon("0 0 24 24", "M18.25 20.5a.75.75 0 1 1 0 1.5l-13 .005a.75.75 0 1 1 0-1.5zM11.648 2.014l.102-.007a.75.75 0 0 1 .743.648l.007.102l-.001 13.685l3.722-3.72a.75.75 0 0 1 .976-.073l.085.073a.75.75 0 0 1 .072.976l-.073.084l-4.997 4.997a.75.75 0 0 1-.976.073l-.085-.073l-5.003-4.996a.75.75 0 0 1 .976-1.134l.084.072l3.719 3.714L11 2.756a.75.75 0 0 1 .648-.743l.102-.007z", "Download Changes"),
+  // fluent--arrow-upload-24-regular
+  UploadChanges: makeIcon("0 0 24 24", "M18.25 3.51a.75.75 0 1 0 0-1.5l-13-.004a.75.75 0 1 0 0 1.5zm-6.602 18.488l.102.007a.75.75 0 0 0 .743-.649l.007-.101l-.001-13.685l3.722 3.72a.75.75 0 0 0 .976.073l.085-.073a.75.75 0 0 0 .072-.977l-.073-.084l-4.997-4.996a.75.75 0 0 0-.976-.073l-.085.072L6.22 10.23a.75.75 0 0 0 .976 1.134l.084-.073l3.719-3.713L11 21.255c0 .38.282.693.648.743", "Upload Changes"),
+  // fluent--arrow-sync-24-regular
+  FetchChanges: makeIcon("0 0 24 24", "M16.25 5.18a.75.75 0 0 0 .142 1.051a7.251 7.251 0 0 1-3.599 12.976l.677-.677a.75.75 0 0 0-.977-1.133l-.084.073l-2 2a.75.75 0 0 0-.073.976l.073.084l2 2a.75.75 0 0 0 1.133-.976l-.072-.084l-.75-.75a8.75 8.75 0 0 0 4.581-15.68a.75.75 0 0 0-1.051.141m-5.72-3.71a.75.75 0 0 0 0 1.06l.75.75a8.75 8.75 0 0 0-4.85 15.47a.75.75 0 1 0 .956-1.157a7.251 7.251 0 0 1 3.82-12.8l-.676.677a.75.75 0 1 0 1.061 1.06l2-2a.75.75 0 0 0 0-1.06l-2-2a.75.75 0 0 0-1.06 0", "Fetch Changes"),
+  // fluent--arrow-swap-24-regular
+  SwitchBranch: makeIcon("0 0 24 24", "m14.782 2.22l4.495 4.494a.75.75 0 0 1 .073.976l-.072.085l-4.495 4.504a.75.75 0 0 1-1.134-.975l.072-.084l3.217-3.223H5.242A.75.75 0 0 1 4.5 7.35l-.007-.101a.75.75 0 0 1 .648-.743l.102-.007l11.698-.001l-3.218-3.217a.75.75 0 0 1-.073-.976l.073-.084a.75.75 0 0 1 .976-.073zl4.495 4.494zM19.5 16.65l.007.1a.75.75 0 0 1-.648.744l-.102.007L7.061 17.5l3.221 3.22a.75.75 0 0 1 .073.976l-.072.084a.75.75 0 0 1-.977.073l-.084-.072l-4.5-4.497a.75.75 0 0 1-.073-.976l.073-.084l4.5-4.504a.75.75 0 0 1 1.133.976l-.072.084L7.065 16h11.692a.75.75 0 0 1 .743.65l.007.1z", "Switch To Branch"),
+  // fluent--checkmark-circle-24-regular
+  SaveAllChanges: makeIcon("0 0 24 24", "M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2m0 1.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17m-1.25 9.94l4.47-4.47a.75.75 0 0 1 1.133.976l-.073.084l-5 5a.75.75 0 0 1-.976.073l-.084-.073l-2.5-2.5a.75.75 0 0 1 .976-1.133l.084.073zl4.47-4.47z", "Save All Changes"),
+  // fluent--document-checkmark-24-regular
+  SaveSelectedChanges: makeIcon("0 0 24 24", "M18.5 20a.5.5 0 0 1-.5.5h-5.732A6.5 6.5 0 0 1 11.19 22H18a2 2 0 0 0 2-2V9.828a2 2 0 0 0-.586-1.414l-5.829-5.828A2.05 2.05 0 0 0 12.172 2H6a2 2 0 0 0-2 2v7.498a6.5 6.5 0 0 1 1.5-.422V4a.5.5 0 0 1 .5-.5h6V8a2 2 0 0 0 2 2h4.5zm-5-15.379L17.378 8.5H14a.5.5 0 0 1-.5-.5zM12 17.5a5.5 5.5 0 1 1-11 0a5.5 5.5 0 0 1 11 0m-2.146-2.354a.5.5 0 0 0-.708 0L5.5 18.793l-1.646-1.647a.5.5 0 0 0-.708.708l2 2a.5.5 0 0 0 .708 0l4-4a.5.5 0 0 0 0-.708", "Save Selected Changes"),
+  // fluent--chevron-down-24-regular
+  MoreGitActions: makeIcon("0 0 24 24", "M4.22 8.47a.75.75 0 0 1 1.06 0L12 15.19l6.72-6.72a.75.75 0 1 1 1.06 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L4.22 9.53a.75.75 0 0 1 0-1.06", "More Git Actions"),
+  // fluent--cloud-beaker-24-regular
+  DownloadArc: makeIcon("0 0 24 24", "M12 5.5a4.5 4.5 0 0 0-4.495 4.285a.75.75 0 0 1-.75.715H6.5a3 3 0 1 0 0 6h8.407L14.05 18H6.5a4.5 4.5 0 0 1-.42-8.98A6.001 6.001 0 0 1 18 10h-1.463a.8.8 0 0 1-.042-.215A4.5 4.5 0 0 0 12 5.5m4.5 7h-.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 0 1.5h-.75v2.697a2 2 0 0 0 .263.992l.463.811h-5.453l.464-.814c.172-.302.263-.643.263-.991zm-2.3 7.257L15.201 18h6.595l1.002 1.757A1.5 1.5 0 0 1 21.497 22h-5.995a1.5 1.5 0 0 1-1.303-2.243", "Download ARC from DataHUB"),
 };
 
 export default Icons;

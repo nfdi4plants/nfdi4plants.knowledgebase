@@ -1,0 +1,31 @@
+---
+title: Switch to a branch
+authors:
+ - sabrina-zander
+lastUpdated: 2026-12-09
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Icons from '@components/arcitisa/Icons';
+
+<Steps>
+
+1. Save your current work first (see [Track changes](/nfdi4plants.knowledgebase/arcitisa/functions/commit)).
+
+    :::caution
+    Switching branches replaces the files in your ARC folder with the state of the other branch. Unsaved changes can get in the way. While a merge conflict is open, ARCitISA does not let you switch at all: [resolve the conflict](/nfdi4plants.knowledgebase/arcitisa/functions/resolve-conflicts) first.
+    :::
+
+2. In the left sidebar, open the `Version Control` menu <Icons.VersionControl />.
+
+3. Open `More Git Actions` <Icons.MoreGitActions /> and click `Fetch Changes` <Icons.FetchChanges />. This makes branches that your collaborators uploaded to the DataHUB visible in ARCitISA.
+
+4. Click `Switch To Branch` <Icons.SwitchBranch /> and select the branch:
+
+    - `(Local)` branches are already on your computer, e.g. `main (Local)`.
+    - `(Remote)` branches are the copies on the DataHUB, e.g. `origin/colleague-growth (Remote)` for a branch a collaborator uploaded. ARCitISA creates a local copy when you switch to it.
+    - The list also shows the online copy of the branch you are on. You do not need to select it.
+
+5. Click `Switch Branch`.
+
+</Steps>

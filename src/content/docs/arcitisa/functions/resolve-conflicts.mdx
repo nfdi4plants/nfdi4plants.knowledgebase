@@ -1,0 +1,69 @@
+---
+title: Resolve conflicts
+authors:
+ - sabrina-zander
+lastUpdated: 2026-12-09
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Icons from '@components/arcitisa/Icons';
+
+import Preflight from '@images/arcitisa/arcitisa-conflict-preflight.png'
+import ConflictChoose from '@images/arcitisa/arcitisa-conflict-choose.png'
+import ConflictText from '@images/arcitisa/arcitisa-conflict-text.png'
+
+A conflict happens when the same file was changed in two places, e.g. on your computer and on the DataHUB, and Git cannot combine the two versions on its own.
+ARCitISA checks for this before it downloads or uploads changes.
+
+:::tip[Spot it early]
+The `Version Control` menu <Icons.VersionControl /> shows how far your copy and the online copy have drifted apart: `↑ 1` means one saved change on your computer that is not uploaded yet, `↓ 2` means two changes online that you have not downloaded yet. If you see both arrows, a conflict is possible.
+:::
+
+<Steps>
+
+1. Before downloading or uploading, ARCitISA checks for conflicts. If a file was changed both on your computer and online, the dialog `Merge resolution required` names the file.
+
+    <img src={Preflight.src} width="60%"/>
+
+    - `Cancel` stops here, nothing is changed. Use this if you first want to talk to your collaborators or note down your changes.
+    - `Open Merge Resolution` starts the merge.
+
+2. The status now shows `Merge in progress`, and the changed files are listed under `Changes`:
+
+    - `M`: changed online and taken over without a conflict.
+    - `C`: conflict, you have to decide which version to keep.
+
+    Saving is disabled and a banner `Resolve all conflicted files before pushing.` is shown until all conflicts are resolved.
+
+3. Click a file marked `C`. What you see depends on the type of file.
+
+    **Text files** (e.g. protocols in Markdown): the `Merge Conflicts` page shows each conflict with both versions side by side. `INCOMING` is the online version, `CURRENT` is the version on your computer. Only the conflicting lines are affected, all other changes are kept.
+
+    - `Take incoming` keeps the online lines, `Take current` keeps your lines. `Undo` lets you choose again.
+    - The full file is shown below and updates with every choice. Check the result there, then click `Confirm Merge`.
+
+    <img src={ConflictText.src} width="100%"/>
+
+    **ISA metadata files** (`.xlsx`) and other files that are not plain text: ARCitISA cannot show the differences. Choose which version of the whole file to keep:
+
+    - `Keep my version` keeps the file as it is on your computer. The online changes to this file are discarded.
+    - `Use online version` replaces your file with the online one. Your changes to this file are discarded.
+    - `Abandon merge` cancels the whole download and returns to the state before step 1.
+
+    <img src={ConflictChoose.src} width="60%"/>
+
+    :::caution
+    ISA metadata files (`isa.investigation.xlsx`, `isa.study.xlsx`, `isa.assay.xlsx`) are Excel workbooks. Git cannot combine changes *inside* a workbook. You always keep **one complete version** of the file, and the changes in the other version are lost. Write them down before you decide, and add them again afterwards.
+    :::
+
+4. Repeat for every file marked `C`.
+
+5. When all conflicts are resolved, ARCitISA saves the merge as `Merge online changes`. The status changes back to `Clean`, and the arrow (e.g. `↑ 2`) shows that your changes and the merge are not uploaded yet.
+
+6. Click `Upload Changes` <Icons.UploadChanges />.
+
+</Steps>
+
+:::note
+As long as conflicts remain, ARCitISA does not let you save, upload or switch to another branch.
+:::
