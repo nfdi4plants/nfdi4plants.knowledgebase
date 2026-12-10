@@ -6,20 +6,24 @@ type IconProps = { className?: string; title?: string };
 
 function makeIcon(viewBox: string, d: string, label: string, transform?: string) {
   return ({ className, title }: IconProps) => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox={viewBox}
-      width="1.25em"
-      height="1.25em"
-      fill="currentColor"
-      role="img"
-      aria-label={title ?? label}
+    <span
       className={className}
-      style={{ display: "inline-block", verticalAlign: "-0.25em", margin: 0, transform }}
+      style={{ display: "inline-flex", alignItems: "center", verticalAlign: "middle", whiteSpace: "nowrap" }}
     >
-      <title>{title ?? label}</title>
-      <path d={d} />
-    </svg>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox={viewBox}
+        width="1.25em"
+        height="1.25em"
+        fill="currentColor"
+        role="img"
+        aria-label={title ?? label}
+        style={{ display: "block", transform }}
+      >
+        <title>{title ?? label}</title>
+        <path d={d} />
+      </svg>
+    </span>
   );
 }
 

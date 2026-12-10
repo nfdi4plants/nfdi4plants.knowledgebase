@@ -1,6 +1,6 @@
 ---
 title: JSON import and export
-lastUpdated: 2025-09-15
+lastUpdated: 2026-12-10
 authors: 
   - kevin-frey
   - patrick-blume
@@ -10,17 +10,16 @@ sidebar:
   order: 10
 ---
 
-import Icons from '@components/swate/Icons';
-import SwateOverview from '@images/swate/swate-alpha-overview.png'
+import Icons from '@components/arcitisa/Icons';
 
-Utilizing [ARCtrl](https://github.com/nfdi4plants/ARCtrl), ARCitISA supports multiple different import and export formats for JSON. 
+ARCitISA supports importing and exporting JSON formats using [ARCtrl](https://github.com/nfdi4plants/ARCtrl).
 
 ## Export
 
-In order to export your file, click on "File Export" (<Icons.FileExport />) in the <a href={SwateOverview.src} target="_blank">Sidebar</a>. Here you can select between different official JavaScript Object Notation (JSON) formats. JSON is a lightweight format for storing and exchanging formats between different systems.
+Open `Json Export` <Icons.JsonExport /> in the sidebar, or use the `Export JSON` tool <Icons.JsonExport /> above the annotation table. The export panel is titled `File Export`. Select an available format for the active ARC file and click `Download`. Available formats include ARCtrl, ARCtrl Compressed, ISA-JSON, and RO-Crate Metadata; the options depend on the file type.
 
-After selecting your desired format you export your file by clicking on the "Download" button. A word of warning here, in Excel you have to create a [top level metadata sheet](/nfdi4plants.knowledgebase/arcitisa/features/top-level-metadata) before you can export it.
+When exporting from Excel, create a [top-level metadata sheet](/nfdi4plants.knowledgebase/arcitisa/features/top-level-metadata) before exporting.
 
 ## Import 
 
-In order to import a file, click on "File Import" (<Icons.FileImport />) in the <a href={SwateOverview.src} target="_blank">Sidebar</a>. For importing a filled annotation table, select the same JSON format that was used for the export. Additionally, you also have to select the fitting [ISA file type](/nfdi4plants.knowledgebase/core-concepts/isa) that was used for the export. Next, you upload your file and select your desired import options, e.g. annotate to existing table, import with values and so on.
+Open `Json Import` <Icons.JsonImport /> in the sidebar, or use the `Import JSON` tool <Icons.JsonImport /> above the annotation table. Select the matching ISA file type and JSON format, then choose the file. The import dialog previews its tables and lets you choose which tables and columns to import. For each table, choose `Import`, `Append to active table`, or `No Import`; select whether to import headers only, headers with units, or headers with values. Confirm with `Submit` to apply the import, then save your ARC.

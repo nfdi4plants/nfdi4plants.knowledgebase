@@ -1,5 +1,6 @@
 ---
 title: JSON Import
+lastUpdated: 2026-12-10
 ---
 
 import { Steps } from '@astrojs/starlight/components'
@@ -7,12 +8,11 @@ import Icons from '@components/arcitisa/Icons';
 
 <Steps>
 
-1. Create a new annotation table for the assay `Proteomics_MS`.
-2. In the bottom-right corner click `<` to open a panel on the right.
-3. On top of the panel, navigate to the JSON import tab <Icons.JsonImport />.
-4. Select `Assay – ARCtrl`, then click on `Choose File`.
-5. Navigate to and select the file `AssayTemplate_Proteomics_MS.json` and click `open`.
-    - Select the "Import Type" `..With Values`
-    - Check the `Import` checkbox in the `Assay Metadata` panel
-    - Click `Submit`
+1. Open the `Json Import` tab <Icons.JsonImport /> in the annotation sidebar.
+2. Select `Assay - ARCtrl` from the file type and JSON format list.
+3. Choose `AssayTemplate_Proteomics_MS.json`.
+4. In the import dialog, select `With values` under `Import Type`.
+5. To import the assay metadata, check `Import` in the `Assay Metadata` section. This replaces the current assay metadata.
+6. For each table to import, select `Import`; deselect tables you do not need. You can also choose which columns to include.
+7. Click `Submit` to apply the import, then save your ARC.
 </Steps> 
