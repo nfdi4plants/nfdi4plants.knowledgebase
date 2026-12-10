@@ -8,21 +8,18 @@ lastUpdated: 2026-12-10
 
 import ViolaSays from '@components/ViolaSays.astro'
 import { Steps } from '@astrojs/starlight/components';
-
-import Git from '@images/arcitisa/git.png'
+import Icons from '@components/arcitisa/Icons';
 
 <Steps>
 
-1. Navigate to the `Version Control` menu in the left sidebar.
+1. Navigate to the `Version Control` menu <Icons.VersionControl /> in the left sidebar.
 
-    <img src={Git.src} width="50%"/>
-
-3. Add a message to describe your changes
+2. Add a message to describe your changes
 
     <ViolaSays>
         "Created my first ARC and added data."
     </ViolaSays>
 
-4. Click `Save All Changes` to store your changes and upload them to the DataHUB.
+3. Click `Save All Changes` to store your changes and upload them to the DataHUB.
     
 </Steps>
