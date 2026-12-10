@@ -1,0 +1,57 @@
+---
+title: Collaborating on an ARC with branches
+lastUpdated: 2026-12-09
+sidebar:
+  label: Overview
+  order: 0
+authors:
+  - sabrina-zander
+---
+
+import ViolaSays from '@components/ViolaSays.astro'
+import { Steps } from '@astrojs/starlight/components';
+import Icons from '@components/arcitisa/Icons';
+
+<ViolaSays>
+My colleague annotates the RNA-Seq assay while I describe the plant growth in a study. How can we both work on the same ARC without getting in each other's way?
+</ViolaSays>
+
+This guide shows how several people can work on one ARC at the same time, using **branches** in [ARCitISA](/nfdi4plants.knowledgebase/arcitisa) and **merge requests** in the [DataHUB](/nfdi4plants.knowledgebase/datahub).
+
+:::tip[New to branches?]
+A branch is a separate line of work within the same ARC. Changes on a branch do not affect the `main` branch until they are merged. Read [Version control & Git](/nfdi4plants.knowledgebase/fundamentals/version-control-git) and [Working with branches](/nfdi4plants.knowledgebase/git/git-working-with-branches) for the background.
+:::
+
+## Do you need branches?
+
+| Situation | Recommendation |
+| --- | --- |
+| You work alone, or people take turns | Work on `main`. Click `Download Changes` <Icons.DownloadChanges /> before you start and `Upload Changes` <Icons.UploadChanges /> when you stop. |
+| Several people work at the same time | One branch per task or person, merged via merge request. |
+| Changes should be checked before they count (e.g. by the PI or a data steward) | Branches plus merge requests with a reviewer. |
+| You want to try something out (e.g. a different annotation) | A branch that you can simply delete if the idea does not work out. |
+
+## The workflow at a glance
+
+![Two collaborators work in parallel on their own branches in ARCitISA and bring their work into main with merge requests in the DataHUB. Afterwards, the latest main is downloaded and a new branch is created for the next task.](@images/guides/collaborating-with-branches-workflow.drawio.png)
+
+Dark boxes are steps in ARCitISA, light round boxes happen in the DataHUB. Viola and her colleague each change different folders, so their merge requests do not conflict.
+
+<Steps>
+
+1. [**Prepare**](/nfdi4plants.knowledgebase/guides/collaborating-with-branches/10-prepare): agree who works on which files, and share the ARC on the DataHUB.
+2. [**Work on a branch**](/nfdi4plants.knowledgebase/guides/collaborating-with-branches/20-work-on-a-branch): each collaborator creates an own branch in ARCitISA, saves changes there and uploads them.
+3. [**Merge your work**](/nfdi4plants.knowledgebase/guides/collaborating-with-branches/30-merge): when a task is done, open a merge request in the DataHUB. A maintainer reviews and merges it into `main`. Afterwards, everyone downloads the new `main` and starts the next task on a new branch.
+4. [**Resolve conflicts**](/nfdi4plants.knowledgebase/guides/collaborating-with-branches/40-conflicts): if the same file was changed in two places, decide which version to keep.
+
+</Steps>
+
+## Rules of thumb
+
+:::tip[Rules of thumb]
+- One branch per task, one task per person.
+- Different people, different studies and assays.
+- `isa.investigation.xlsx` is edited by one person only.
+- `Download Changes` <Icons.DownloadChanges /> before you start, `Upload Changes` <Icons.UploadChanges /> when you stop.
+- Merge often, delete merged branches, start the next task from a fresh `main`.
+:::

@@ -1,0 +1,37 @@
+---
+title: Create a branch
+authors:
+ - sabrina-zander
+lastUpdated: 2026-12-09
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Icons from '@components/arcitisa/Icons';
+
+import BranchCreate from '@images/arcitisa/arcitisa-branch-create.png'
+
+<Steps>
+
+1. In the left sidebar, open the `Version Control` menu <Icons.VersionControl />.
+
+2. Click `Download Changes` <Icons.DownloadChanges /> first, so that your new branch starts from the latest state of the ARC.
+
+3. Open `More Git Actions` <Icons.MoreGitActions /> and click `Create Branch` <Icons.CreateBranch />.
+
+4. Enter a `Branch name` that says what you are going to work on, e.g. `rnaseq-annotation` or `growth-conditions`.
+
+    :::tip
+    Use short names in lower case, without spaces or special characters.
+    :::
+
+5. Select the `Start point`. In most cases this is the online main branch, `origin/main (Remote)`. If you are on `main`, it is shown as `origin/main (Remote, tracking)`.
+
+    <img src={BranchCreate.src} width="60%"/>
+
+6. Click `Create Branch`. ARCitISA switches to the new branch right away. The branch name is shown below `Version Control` at the top of the menu.
+
+</Steps>
+
+:::note
+The new branch exists only on your computer until you upload it. ARCitISA shows this as `No upstream configured yet`. The next upload (`Upload Changes` <Icons.UploadChanges />, or saving with `Upload right away` checked) creates the branch on the DataHUB as well.
+:::

@@ -1,0 +1,67 @@
+---
+title: Resolve conflicts
+lastUpdated: 2026-12-09
+sidebar:
+  label: 4. Resolve conflicts
+  order: 40
+authors:
+  - sabrina-zander
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Icons from '@components/arcitisa/Icons';
+
+import ResolveConflicts from '@kb/arcitisa/functions/resolve-conflicts.mdx'
+import MRConflicts from '@kb/datahub/arc-features/datahub-arc-merge-request-conflicts.mdx'
+
+A conflict means that the same file was changed in two places. Where it shows up depends on where the two versions meet.
+
+| Where | Why | What to do |
+| --- | --- | --- |
+| In ARCitISA, when you download or upload | The same branch was changed on your computer and online, e.g. by two people on one branch | [Resolve it in ARCitISA](#in-arcitisa) |
+| In a merge request in the DataHUB | The same file was changed on your branch and on `main` | [Resolve it in the merge request](#in-a-merge-request-on-the-datahub) |
+
+The best protection against conflicts is to [split the work by files](/nfdi4plants.knowledgebase/guides/collaborating-with-branches/10-prepare#split-the-work-by-files).
+
+## In ARCitISA
+
+<ResolveConflicts />
+
+## In a merge request on the DataHUB
+
+<MRConflicts />
+
+### Option A: start over on a fresh branch
+
+No command line needed.
+
+<Steps>
+
+1. Note which changes you made in the conflicted workbook.
+2. Switch to `main` in ARCitISA, click `Download Changes` <Icons.DownloadChanges />, and create a **new** branch.
+3. Add your changes to that workbook again on the new branch, save, upload, and open a new merge request.
+4. Close the old merge request.
+
+</Steps>
+
+### Option B: bring `main` into your branch
+
+One command on the command line, e.g. with help from a data steward. ARCitISA has no button to merge one branch into another, but it takes over once the merge has been started.
+
+<Steps>
+
+1. In ARCitISA, make sure you are on your branch and everything is saved and uploaded.
+2. Open a terminal (e.g. Git Bash) in the ARC folder and run:
+
+    ```bash
+    git fetch origin
+    git merge origin/main
+    ```
+
+    Git reports `CONFLICT` for the file that was changed on both branches.
+
+3. Back in ARCitISA, open the `Version Control` menu <Icons.VersionControl /> (click the refresh icon if needed). It shows `Merge in progress` and the conflicted file marked `C`.
+4. Resolve the conflict [as described above](#in-arcitisa). For `.xlsx` files, `Keep my version` keeps your branch's file. For text files, `Take current` keeps your branch's lines and `Take incoming` the lines from `main`.
+5. Click `Upload Changes` <Icons.UploadChanges />. Your branch now contains the latest `main`, and the merge request can be merged without conflicts.
+
+</Steps>

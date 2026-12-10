@@ -1,22 +1,42 @@
 ---
 title: Working with branches
-lastUpdated: 2024-10-31
+lastUpdated: 2026-12-08
 authors:
   - viktoria-petrova
   - dominik-brilhaus
+  - sabrina-zander
 ---
 
 Branches in Git allow users to work on and develop new features of their projects without affecting or changing other branches in the repository. If you want to know more about branches check out the [Version control & Git](/nfdi4plants.knowledgebase/fundamentals/version-control-git) article.
 
-In the example below, you can see how branches have been used to work on developing an ARC in parallel. The ARC is created within the "main" branch and some metadata and microscopy images are uploaded. A new branch called "plant material" is generated to describe the process of growing the plants, later used in the experimental assays, in a study. Moreover, another branch named "RNA-seq" deals with the description of the actual sequencing assay and the data generated from it. After completion, branches are merged into "main".
+In the example below, you can see how branches have been used to work on developing an ARC in parallel. The ARC is created within the "main" branch and some metadata is added. Each further task then gets its own branch: "microscopy" uploads the microscopy images, "plant material" describes in a study how the plants were grown, and "RNA-seq" describes the sequencing assay and the data generated from it. When a task is done, its branch is merged into "main" with a merge request.
 
 :::caution
-Don't forget to sync your branch with the "parent" branch to avoid merging conflicts.
+Keep branches short and limited to one task. Before you start a new branch, download the latest "main" so that your branch includes the work of others. This avoids merge conflicts.
 :::
 
 ![](@images/guides/branches-concept.drawio.png)
 
+## ARCitISA
+
+For a step-by-step guide on how to work on an ARC together, see [Collaborating on an ARC with branches](/nfdi4plants.knowledgebase/guides/collaborating-with-branches).
+
+import ARCitISABranchCreate from '../arcitisa/functions/branch-create.mdx'
+import ARCitISABranchSwitch from '../arcitisa/functions/branch-switch.mdx'
+
+### Create a branch
+
+<ARCitISABranchCreate />
+
+### Switch to a branch
+
+<ARCitISABranchSwitch />
+
 ## ARCitect
+
+:::note
+ARCitect has been replaced by [ARCitISA](/nfdi4plants.knowledgebase/arcitisa).
+:::
 
 import ARCitectBranches from '../arcitect/arcitect-branches.mdx'
 

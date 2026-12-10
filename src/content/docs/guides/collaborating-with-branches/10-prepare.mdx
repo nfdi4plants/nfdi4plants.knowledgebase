@@ -1,0 +1,38 @@
+---
+title: Prepare the ARC
+lastUpdated: 2026-12-09
+sidebar:
+  label: 1. Prepare
+  order: 10
+authors:
+  - sabrina-zander
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## Split the work by files
+
+This is the most important rule for working on an ARC together.
+
+The ISA metadata of an ARC is stored in Excel workbooks (`isa.investigation.xlsx`, `isa.study.xlsx`, `isa.assay.xlsx`). For text files, Git can combine changes that two people made in different lines of the same file. **For Excel workbooks it cannot.** If two branches change the same workbook, you will have a conflict and have to keep one complete version of the file, losing the changes of the other.
+
+Therefore:
+
+- **Give each person their own studies and assays.** Viola works in `studies/GrowthConditions/`, her colleague in `assays/RNASeq/`. Two branches that touch different folders can always be merged without conflicts. Creating a new study or assay in ARCitISA only adds files in its own folder, so this also works for new studies and assays.
+- **Change the investigation in one place only.** `isa.investigation.xlsx` holds the ARC's title, description, contacts and publications. Agree on one person who edits it, or edit it in a separate, short branch that is merged right away.
+- **Agree on shared names beforehand.** If an assay uses samples from a study, agree on the sample names first (see [Reusing ISA metadata](/nfdi4plants.knowledgebase/guides/reusing-isa-metadata)).
+- **Keep branches short-lived.** A branch for one task (days, not months) is easier to merge than a branch that collects everything.
+
+## Share the ARC (owner)
+
+<Steps>
+
+1. Upload the ARC to the DataHUB (see [Start Here](/nfdi4plants.knowledgebase/start-here)).
+2. [Invite your collaborators](/nfdi4plants.knowledgebase/datahub/working-together/datahub-invite-collaborators) with the role **Developer**. Developers can create and upload branches and open merge requests.
+3. Invite the person who reviews and merges with the role **Maintainer** (or do it yourself as Owner).
+
+</Steps>
+
+:::note
+In the DataHUB, `main` is protected by default: Developers cannot upload changes directly to `main`. This is intended, all changes reach `main` via merge requests.
+:::

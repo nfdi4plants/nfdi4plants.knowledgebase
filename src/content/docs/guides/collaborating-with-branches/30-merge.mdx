@@ -1,0 +1,46 @@
+---
+title: Merge your work
+lastUpdated: 2026-12-09
+sidebar:
+  label: 3. Merge your work
+  order: 30
+authors:
+  - sabrina-zander
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Icons from '@components/arcitisa/Icons';
+
+import MergeRequest from '@kb/datahub/arc-features/datahub-arc-merge-request.mdx'
+import BranchSwitch from '@kb/arcitisa/functions/branch-switch.mdx'
+
+When your task is done, upload your last changes and ask for them to be merged into `main`.
+
+<MergeRequest conflictsHref="/nfdi4plants.knowledgebase/guides/collaborating-with-branches/40-conflicts#in-a-merge-request-on-the-datahub" />
+
+## Switch branches in ARCitISA
+
+You need to switch branches in two situations:
+
+- **Before the merge**, to check the ISA tables (`.xlsx`) of a merge request. The DataHUB cannot show their changes, so the reviewer switches to the branch of the merge request and looks at it in ARCitISA.
+- **After the merge**, to go back to `main` (see below).
+
+Do not edit anything on someone else's branch. When you are done checking, switch back.
+
+<BranchSwitch />
+
+## After the merge: continue with the latest version
+
+After a merge, everyone's copy of `main` is outdated, including your own. Before you start the next task:
+
+<Steps>
+
+1. Save your current work. Then [switch](#switch-branches-in-arcitisa) to `main`.
+2. Open the `Version Control` menu <Icons.VersionControl /> and click `Download Changes` <Icons.DownloadChanges />. Your `main` now contains the merged work of everyone.
+3. [Create a new branch](/nfdi4plants.knowledgebase/guides/collaborating-with-branches/20-work-on-a-branch#create-your-branch) for the next task.
+
+</Steps>
+
+:::tip
+Do not continue working on your old branch after it was merged: it does not contain the work that others merged in the meantime. Always start the next task from a freshly downloaded `main`.
+:::
