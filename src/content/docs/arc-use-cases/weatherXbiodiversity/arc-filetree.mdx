@@ -1,0 +1,126 @@
+import { FileTree } from '@astrojs/starlight/components';
+
+<FileTree>
+- assays
+- isa.investigation.xlsx
+- LICENSE
+- notes
+  - README.md
+- README.md
+- runs
+  - Analysis
+    - isa.run.xlsx
+    - README.md
+    - results
+    - run.cwl
+    - run.yml
+  - ERA5_Preprocessing
+    - isa.run.xlsx
+    - README.md
+    - results
+    - run.cwl
+    - run.yml
+  - ERA5_Retrieval
+    - isa.run.xlsx
+    - README.md
+    - results
+    - run.cwl
+    - run.yml
+  - FullWorkflow
+    - isa.run.xlsx
+    - README.md
+    - results
+    - run.cwl
+    - run.yml
+  - GBIF_Preprocessing
+    - isa.run.xlsx
+    - README.md
+    - results
+    - run.cwl
+    - run.yml
+  - GBIF_Retrieval
+      - isa.run.xlsx
+      - metadata.json
+      - README.md
+      - results
+      - run.cwl
+      - run.yml
+- studies
+  - BombusIberia_SupplementaryFiles
+      - isa.study.xlsx
+      - protocols
+      - README.md
+      - resources
+- workflows
+    - Analysis
+      - 01_study_records.py
+      - 01-study-records.cwl
+      - 01-study-records.yml
+      - 02_presence_absence.py
+      - 02-presence-absence.cwl
+      - 02-presence-absence.yml
+      - 03_sampling_continent.py
+      - 03-sampling-continent.cwl
+      - 03-sampling-continent.yml
+      - 04_climate_tei_pei.py
+      - 04-climate-tei-pei.cwl
+      - 04-climate-tei-pei.yml
+      - 05_bayesian_glmm.py
+      - 05-bayesian-glmm.cwl
+      - 05-bayesian-glmm.yml
+      - 05a_build_data_glmm.py
+      - 05a-build-data-glmm.cwl
+      - 05a-build-data-glmm.yml
+      - 05b_glmm_extinction.py
+      - 05b-glmm-extinction.cwl
+      - 05b-glmm-extinction.yml
+      - 06_forest_plot.py
+      - 06-forest-plot.cwl
+      - 06-forest-plot.yml
+      - Dockerfile
+      - isa.workflow.xlsx
+      - README.md
+      - workflow.cwl
+      - workflow.yml
+    - ERA5_Preprocessing
+      - Dockerfile
+      - era5_to_climate.py
+      - isa.workflow.xlsx
+      - README.md
+      - test_data
+      - test_era5_preprocessing.yml
+      - workflow.cwl
+    - ERA5_Retrieval
+      - credentials.example.json
+      - Dockerfile
+      - era5_retrieve.py
+      - isa.workflow.xlsx
+      - README.md
+      - test_era5_retrieve.yml
+      - workflow.cwl
+    - GBIF_Preprocessing
+      - clean_occurrences.py
+      - Dockerfile
+      - isa.workflow.xlsx
+      - README.md
+      - test_gbif_preprocessing.yml
+      - workflow.cwl
+    - GBIF_Retrieval
+      - 00-submit-request.cwl
+      - 00-submit-request.py
+      - 01-download.cwl
+      - 01-download.py
+      - Dockerfile
+      - gbif_credentials.example.json
+      - isa.workflow.xlsx
+      - README.md
+      - test-00-submit-request.yml
+      - test-01-download.yml
+      - workflow.cwl
+      - workflow.svg
+    - orchestration.cwl
+    - util
+        - Dockerfile
+        - make-climate-dir.cwl
+        - make-climate-dir.py
+</FileTree>
