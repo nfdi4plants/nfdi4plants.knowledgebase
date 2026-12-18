@@ -7,8 +7,6 @@ authors:
 ---
 
 import { Steps } from '@astrojs/starlight/components';
-import { Card } from '@astrojs/starlight/components';
-import QIcon from "@components/QIcon.astro"
 import Icons from '@components/arcitisa/Icons';
 
 export const inlineButtonStyle = {
@@ -26,7 +24,7 @@ You can simply select the validation via ARCitISA.
 <Steps>
 
 1. Open the ARC in ARCitISA
-2. In the left sidebar, open the `Validation packages` menu
+2. In the left sidebar, open the `Validation packages` menu <Icons.ValidationPackages />
 3. Check the box next to `invenio` and click `Submit`
 4. Save and upload your changes via the `Version Control` menu <Icons.VersionControl />: click `Save All Changes` <Icons.SaveAllChanges /> and, if needed, `Upload Changes` <Icons.UploadChanges />
 5. Open your ARC in the DataHUB
