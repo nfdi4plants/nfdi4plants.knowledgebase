@@ -1,9 +1,9 @@
 ---
 title: Request for publication (RFP)
-lastUpdated: 2026-07-14
+lastUpdated: 2026-12-21
 authors:
-  - kevin-schneider
   - dominik-brilhaus
+  - kevin-schneider
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -15,71 +15,86 @@ export const inlineButtonStyle = {
 }
 
 import InvenioPass from "@images/arc-publications/invenio-badge-pass.svg"
-import SubmitButton from '@images/arc-publications/archigator-submit.png'
-import CancelButton from '@images/arc-publications/archigator-cancel.png'
 
-Once the [validation against the invenio package](/nfdi4plants.knowledgebase/arc-publications/arc-publication-01-validation/) passes (indicated by a green badge), one can proceed with the Request for Publication (RFP) of the ARC. The request is submitted via the **ARChigator** interface, which is accessible through the DataHUB.
+import SubmitButton from '@images/arc-publications/archigator-btn-submit.png'
+import CancelButton from '@images/arc-publications/archigator-btn-cancel.png'
+import NextButton from '@images/arc-publications/archigator-btn-next.png'
 
-## Check the ARC publication record
+import RFPOverview  from '@images/arc-publications/archigator-rfp-01-overview.png'
+import RFPCommunity from '@images/arc-publications/archigator-rfp-02-community-selection.png'
+import RFPTerms     from '@images/arc-publications/archigator-rfp-03-terms-conditions.png'
+import RFPStatus    from '@images/arc-publications/archigator-rfp-04-status.png'
 
-<Steps>
-  1. Click on the <img src={InvenioPass.src} alt="Invenio" style={inlineButtonStyle} /> badge to open the ARChigator dashboard. 
-    
 
-      :::note
-      You can only proceed to the ARChigator dashboard if you are logged in to DataHUB.
-      :::
-  
-  2. You are redirected to the ARChigator dashboard and receive an email about a new personal access token.
-  
-      :::note
-      The token is automatically generated to communicate with the ARChigator interface and is valid for 16 hrs. Hence you receive another email about token expiration after 16 hrs.
-      :::
+:::note
+In order to open a *Request for Publication*, you must be logged in to the DataHUB.
+:::
 
-  3. In the ARChigator dashboard, you can review the ARC metadata and data of the publication record that will be created in the ARChive:
+Once the [Invenio validation](/nfdi4plants.knowledgebase/arc-publications/arc-publication-01-validation/) passes, you can open a *Request for Publication* (RFP) for your ARC. To do so,
 
-      ![](@images/arc-publications/archigator-dashboard.png)
-
-      The ARChigator dashboard summarizes what will be shown in the ARC publication record:
-
-        - A project overview including the ARC source URL, creation date, and the ARC identifier
-        - Selected investigation metadata from the ARC, including title, description, and contacts (i.e. authors)
-        - A preview of the file and folder structure of the ARC, that can be navigated to check all data and metadata files
-
-</Steps>
-
-## Request for publication
 
 <Steps>
-  
-  4. Double-check the data and metadata
-  5. Open the Request for Publication (RFP) by clicking <img src={SubmitButton.src} alt="Submit" style={inlineButtonStyle} />
+  1. In the DataHUB click the green <img src={InvenioPass.src} alt="Invenio" style={inlineButtonStyle} /> badge to open ARChigator.
 
-      :::note
-      You can only publish an ARC that you have access control for on the DataHUB instance it is hosted on.
+      :::note[GitLab email]
+      The DataHUB (in the email called "GitLab") will send an email with the subject **A new personal access token has been created**. This temporary token lets ARChigator access your ARC in the DataHUB. It is generated automatically and expires after 16 hours; you do not need to use or share it.
       :::
 
-      :::tip
-      If you wish to update the ARC and open another RFP, you can cancel the request by clicking <img src={CancelButton.src} alt="Cancel" style={inlineButtonStyle} />.
-      :::
+  2. **Overview**
+      
+      Check the investigation metadata and use the **Files** and **Provenance graph** tabs to review the ARC's files and how its data are connected.     
 
+      <img src={RFPOverview.src} alt="ARChigator request step 1: Overview" style={{ maxWidth: "100%", height: "auto" }} />
+
+  3. Click <img src={NextButton.src} alt="Next" style={inlineButtonStyle} /> to go to the Community selection step.
+
+  4. **Community selection**
+
+      <img src={RFPCommunity.src} alt="ARChigator request step 2: Community selection" style={{ maxWidth: "100%", height: "auto" }} />
+
+      Choose one community to review your ARC. DataPLANT is selected by default. You can also select additional communities under **Publish**. Add any context for the reviewer in **Additional notes for the reviewer**; these notes will appear in the [publication status page](#publication-status).
+      
+  5. Click <img src={NextButton.src} alt="Next" style={inlineButtonStyle} /> to go to the Terms and Conditions step.
+
+  4. **Terms and Conditions**
+
+      <img src={RFPTerms.src} alt="ARChigator request step 3: Terms and Conditions" style={{ maxWidth: "100%", height: "auto" }} />
+
+      Read the terms, select **I agree to the terms and conditions of data submission**, then click <img src={SubmitButton.src} alt="Next" style={inlineButtonStyle} />.
 </Steps>
 
+:::tip
+You can cancel the RFP anytime before submitting by clicking <img src={CancelButton.src} alt="Cancel" style={inlineButtonStyle} /> and confirming the cancellation.
+:::
 
 ## Publication status 
 
 <Steps>
 
-  6. Once an ARC is submitted as RFP, all registered owners of the ARC receive a confirmation email with a link to the **ARChigator publication status** page of the ARC:
+  1. After you submit the request, ARChigator processes it and opens the **publication status** page:
 
-      ![](@images/arc-publications/archigator-publication-status.png)
+      <img src={RFPStatus.src} alt="ARChigator publication status page" style={{ maxWidth: "100%", height: "auto" }} />
 
-  7. The publication status page summarizes the current state, and allows the ARC reviewers to communicate with the ARC submitters and *vice versa*.
-
-      :::note
-      Follow the link in the confirmation email to access the publication status page.
-      :::
-
-  8. The ARC reviewer will communicate the [revision](/nfdi4plants.knowledgebase/arc-publications/arc-publication-03-revision-curation) via the publication status page.
+  2. Check the review status and community here. Use the comment box to contact the reviewer or reply to their feedback.
 
 </Steps>
+
+:::note[Confirmation email]
+ARChigator sends you a confirmation email after submission. It includes a link to this status page; see [Email notifications](#email-notifications) for the subject and other typical messages.
+:::
+
+## Deleting a request for publication
+
+To withdraw a submitted request, open its [publication status page](#publication-status), click **Delete publication request**, and confirm. The request is removed from review, and no further review activities will take place. You and the reviewer are notified by email.
+
+## Email notifications
+
+ARChigator emails keep you updated about your request. The ARC title appears at the end of each subject:
+
+- **Request submitted:** `Your ARC publication request was opened: <ARC title>`
+- **Request resubmitted:** `Your ARC has been resubmitted: <ARC title>`
+- **New version draft created:** `New version draft was created: <ARC title>`
+- **Reviewer comment:** `New ARC review comment: <ARC title>`
+- **Review decision:** `Your ARC publication request was declined: <ARC title>` or `Your ARC publication request was cancelled: <ARC title>`
+- **Publication:** `Your ARC was accepted for publication: <ARC title>`
+- **Request deleted:** `Your ARC publication request was deleted: <ARC title>`

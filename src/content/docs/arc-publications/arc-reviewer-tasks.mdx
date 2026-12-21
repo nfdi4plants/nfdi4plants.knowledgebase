@@ -3,7 +3,7 @@ title: ARC reviewer tasks
 sidebar:
   hidden: true
 topic: guides
-lastUpdated: 2026-07-14
+lastUpdated: 2026-12-21
 authors:
   - dominik-brilhaus
   - cristina-schmale-rodrigues
@@ -29,6 +29,18 @@ Before reviewing your first ARC, please make sure that the following initial set
 
 Once these initial setup steps are completed, you are ready to review your first ARC.
 
+## Reviewer email notifications
+
+ARChigator emails reviewers for the selected review community when a request or review activity needs attention. The ARC title is appended to each subject:
+
+- **New request:** `New ARC Publication Request: <ARC title>` — an ARC has been submitted for review.
+- **Resubmission:** `ARC was resubmitted: <ARC title>` — the submitter has sent an updated ARC for review.
+- **New version:** `New version draft was created: <ARC title>` — a new version is ready for review.
+- **Submitter comment:** `New ARC review comment: <ARC title>` — the submitter has commented on the review.
+- **Request deleted:** `ARC publication request deleted: <ARC title>` — the request was withdrawn, so no further review is needed.
+
+In request emails, click **View publication request** to open that RFP directly on the ARChive. You will also receive a separate email with the subject **Temporary GitLab review access granted**, confirming temporary access to the ARC's DataHUB project.
+
 ## What should I review?
 
 When reviewing an ARC, your goal is not to evaluate the scientific quality of the research. Instead, you should assess whether the ARC
@@ -45,15 +57,16 @@ The provided issue list covers many of these aspects and serves as a starting po
 
 <Steps>
 
-1. Once an ARC is submitted as Request for Publication (RFP), all ARC reviewers receive an email
+1. When an ARC is submitted as a Request for Publication (RFP), reviewers for its selected review community receive an email notification. See [Reviewer email notifications](#reviewer-email-notifications) for typical subjects.
 2. If you plan to review an ARC, please communicate this by responding directly to the reviewer email list
-3. Open the RFP on the ARChive https://archive.nfdi4plants.org
+3. Open the RFP on the ARChive by clicking **View publication request** in the email, or navigate to https://archive.nfdi4plants.org
 
     1. Go to "My dashboard" ![](@images/arc-publications/archive-request1.drawio.png)
     2. Go to "Requests" and select the record by clicking the title
 
-      :::note[WIP July 2026]
-      Currently, all ARC reviewers use the same invenio account
+      :::note[WIP December 2026]
+      Currently, all ARC reviewers use the same invenio account.
+      Community-selected reviewer assignment is work in progress.
       :::
 
 4. Respond to the RFP, e.g. that "a DataPLANT reviewer" (closed review) or you (open review; e.g. add name and affiliation) will initiate the revision. In the response, provide a link to the ARC issue board.
@@ -73,10 +86,9 @@ The provided issue list covers many of these aspects and serves as a starting po
 
 </Steps>
 
-:::note[WIP July 2026]
-- A mechanism to assign ARC reviewer DataHUB accounts to RFP-ARCs is currently work in progress.
-- Often ARC reviewers already have access to the ARC under revision due to their data steward role in the project.
-- If not, this could be requested by contacting the ARC submitters via invenio / the publication status page
+:::note[WIP December 2026]
+- A mechanism to assign ARC reviewer DataHUB accounts by the user-selected community to RFP-ARCs is partly active.
+- If you do not have access to the ARC in the DataHUB, please contact the the DataPLANT reviewer panel. A central reviewer account is used to access the ARC in the DataHUB and invite additional reviewers as members to the ARC.
 :::
 
 ## Using default issues for ARC revision
@@ -145,7 +157,7 @@ In the long run, the revision will be automated as much as possible via the [arc
         ### Work item names and labels
 
         - Work items starting with `DataHUB:` can easily be addressed here in the DataHUB
-        - Work items starting with `ISA Metadata:` are most easily fixed using some ARC tooling, e.g. ARCitect, Swate, ARC commander
+        - Work items starting with `ISA Metadata:` are most easily fixed using some ARC tooling, e.g. ARCitISA, ARC commander
         - Work items labeled as `critical` **must** be addressed for acceptance
         - Work items labeled as `suggestion` **should** be addressed for acceptance – this also depends on the nature of the ARC
         - Work items labeled as `enhancement` add a nice touch to the ARC, e.g. for (human) findability
@@ -202,7 +214,7 @@ The work item list is based on the [CSV import feature of GitLab work items](htt
 
 Above work item list is really just a starting point for ARC revision. This should help ARC reviewers to have an idea of some important work items that could be addressed for ARC publication. However, the work item list is not exhaustive and may need to be adapted to the specific needs of the ARC revision. For example, some work items may not be relevant for a specific ARC, while other work items may need to be added. 
 
-In order to guide the ARC creators and relate the work items to their specific ARC, it usually makes sense to add some comments to the work items. This can be done directly in the DataHUB by responding to the work items and include specific parts, e.g. study or assay names and screenshots (e.g. from ARCitect).
+In order to guide the ARC creators and relate the work items to their specific ARC, it usually makes sense to add some comments to the work items. This can be done directly in the DataHUB by responding to the work items and include specific parts, e.g. study or assay names and screenshots (e.g. from ARCitISA).
 
 Furthermore, since the work item list is generic and with the logic above, always all work items are imported, it may be useful to close some of the work items immediately after import if they are not (anymore) relevant for the specific ARC revision. Again, this highlights, that certain criteria simply apply to all ARCs.
 
@@ -214,11 +226,7 @@ For small things such as adding a License or the automated README, ARC creators 
 
 Once all critical work items are addressed and the ARC is ready for publication, the ARC reviewer can finalize and publish the ARC publication.
 
-:::note[WIP July 2026]
-
-- There is currently no formal mechanism for re-submission. After finishing the revision, either ask the ARC creators to resubmit via the invenio badge or do it for them, then close (i.e. reject) the original submission with a comment and DOI-link that the re-submission was accepted. 
-
-- A **user-selected** community assignment (and reviewer assignment based on that) is currently under discussion.
+:::note[WIP December 2026]
 
 - Embargos for ARC publications are currently being tested and discussed.
   - An embargo allows to reserve a DOI.
@@ -228,11 +236,11 @@ Once all critical work items are addressed and the ARC is ready for publication,
 
 <Steps>
 
-  1. Sanity double-check the ARC publication record in Invenio.
+  1. Sanity double-check the ARC publication record in ARChive (Invenio).
       - Title
       - Description
       - Authors
-      - ARC preview (Metadata, Download of files, etc.)
+      - ARC preview: Metadata, (Download of) files, Provenance graph
   
   2. Accept the publication by clicking "Accept and publish" in the Requests view (see above). 
 
@@ -248,7 +256,7 @@ Once all critical work items are addressed and the ARC is ready for publication,
 
   4. Guide the user how to use the DOI record and remind of citation and acknowledgement habits (e.g. for DataPLANT and data stewardship visibility).
 
-  5. Assign the ARC to your or a suitable community: In the right sidebar panel "Communities", 
+  5. In the right sidebar panel "Communities" you can see the communities that have been selected for the ARC publication. If you want to add or remove communities, you can
       1. search and select the community under "Submit to community"
       2. Accept the change under "Pending submissions"
   
