@@ -71,22 +71,30 @@ You can cancel the RFP anytime before submitting by clicking <img src={CancelBut
 
 <Steps>
 
-  1. After submission, ARChigator processes the request and opens the **publication status** page:
+  1. After you submit the request, ARChigator processes it and opens the **publication status** page:
 
       <img src={RFPStatus.src} alt="ARChigator publication status page" style={{ maxWidth: "100%", height: "auto" }} />
 
-  2. Check the current review status and community on this page. You can also write a comment here to communicate with the reviewer and reply to their feedback.
-
-  3. Keep the confirmation email so you can return to this page. Its subject is `Your ARC publication request was opened: <ARC title>`, and it contains a link to your request.
-
-      :::note[Email notifications]
-      ARChigator emails include your ARC title in the subject. Look for `New ARC review comment: <ARC title>` when the reviewer comments, or a status update such as `Congratulations, the new version of your ARC <ARC title> has been successfully published.` or `Your ARC publication request was declined: <ARC title>` or `Your ARC publication request was declined: <ARC title>`. All emails link back to your request.
-      :::
-
-
+  2. Check the review status and community here. Use the comment box to contact the reviewer or reply to their feedback.
 
 </Steps>
 
+:::note[Confirmation email]
+ARChigator sends you a confirmation email after submission. It includes a link to this status page; see [Email notifications](#email-notifications) for the subject and other typical messages.
+:::
+
 ## Deleting a request for publication
 
-To withdraw a submitted request, open its [publication status page](#publication-status), click **Delete publication request**, and confirm. The request is removed from review, and no further review activities will take place. You will receive an email with the subject `Your ARC publication request was deleted: <ARC title>`; the reviewer is notified as well.
+To withdraw a submitted request, open its [publication status page](#publication-status), click **Delete publication request**, and confirm. The request is removed from review, and no further review activities will take place. You and the reviewer are notified by email.
+
+## Email notifications
+
+ARChigator emails keep you updated about your request. The ARC title appears at the end of each subject:
+
+- **Request submitted:** `Your ARC publication request was opened: <ARC title>`
+- **Request resubmitted:** `Your ARC has been resubmitted: <ARC title>`
+- **New version draft created:** `New version draft was created: <ARC title>`
+- **Reviewer comment:** `New ARC review comment: <ARC title>`
+- **Review decision:** `Your ARC publication request was declined: <ARC title>` or `Your ARC publication request was cancelled: <ARC title>`
+- **Publication:** `Your ARC was accepted for publication: <ARC title>`
+- **Request deleted:** `Your ARC publication request was deleted: <ARC title>`
