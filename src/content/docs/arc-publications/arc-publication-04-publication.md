@@ -15,6 +15,7 @@ Once your ARC is published in the [ARChive](https://archive.nfdi4plants.org), it
 
 After publication, ARChigator sends an email with the available DOI links. In a paper's Data Availability Statement, use the concept DOI to point to the latest version, or the version DOI when your work refers to a specific version. You can also use the full citation shown on the ARChive record. For suggested wording to cite or acknowledge DataPLANT and data stewards, see the [DataPLANT citation guide](https://nfdi4plants.org/articles/citing/).
 
+You can continue to update your ARC after publication and publish those changes as a new version. See [Publish a new version of an ARC](/nfdi4plants.knowledgebase/arc-publications/arc-publication-05-new-version).
 
 ## How to cite your ARC publication
 
