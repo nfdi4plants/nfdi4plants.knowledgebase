@@ -1,19 +1,24 @@
 ---
 title: Publication and citation
-lastUpdated: 2026-07-14
+lastUpdated: 2026-12-21
 authors:
   - kevin-schneider
   - dominik-brilhaus
 ---
 
-Once the ARC publication is published on the [ARChive](https://archive.nfdi4plants.org), you can cite it via its digital object identifier (DOI). The DOI is a [persistent identifier](/nfdi4plants.knowledgebase/fundamentals/persistent-identifiers) and will always resolve to the ARC publication. The DOI is also registered with DataCite and will be indexed by DataCite and other DOI registration agencies. This means that the ARC publication will be findable and citable by other researchers.
+Once your ARC is published in the [ARChive](https://archive.nfdi4plants.org), it has two DOIs, following a concept and version DOI mechanism. Both are [persistent identifiers](/nfdi4plants.knowledgebase/fundamentals/persistent-identifiers) registered with DataCite.
 
-When referring to your ARC publication in a journal manuscript (e.g. in the 'data availability' statement), please use the full ARC citation or its DOI. To cite or acknowledge the tools and services of the DataPLANT consortium, please refer to the example text blocks available on the [DataPLANT website](https://nfdi4plants.org/articles/citing/). Finally, data stewards who helped in the curation of the ARC publication appreciate to be acknowledged in the manuscript. 
+| DOI | Description | Use it when |
+| --- | --- | --- |
+| **Concept DOI** | This opens the latest published version of your ARC. | You want to cite the ARC as a whole or link readers to its latest version. |
+| **Version DOI** | This opens one specific published version of your ARC. | You want to identify the exact version used in your work. Each new published version has its own version DOI. |
+
+After publication, ARChigator sends an email with the available DOI links. In a paper's Data Availability Statement, use the concept DOI to point to the latest version, or the version DOI when your work refers to a specific version. You can also use the full citation shown on the ARChive record. For suggested wording to cite or acknowledge DataPLANT and data stewards, see the [DataPLANT citation guide](https://nfdi4plants.org/articles/citing/).
 
 
 ## How to cite your ARC publication
 
-You can cite your ARC publication in the same way as you would cite a journal article. The citation can be copied from the record in the ARChive **(1)**
+You can cite your ARC publication like a journal article. Copy the full citation from the record in the ARChive **(1)** and include the appropriate DOI (concept or version) in your manuscript.
 
 ![](@images/arc-publications/doi-accession.png)
 
@@ -22,7 +27,7 @@ You can cite your ARC publication in the same way as you would cite a journal ar
 
 ## How to display your DOI as a badge on your ARC (or other websites)
 
-By clicking on the DOI badge **(2)**, you can get the code to display the badge on your ARC homepage or other websites.
+Click the DOI badge **(2)** to get code to display it on your ARC homepage or another website. The badge on a version record points to that specific version; use the concept DOI separately when you want to direct readers to the latest version.
 
 For example, you can copy the markdown code to display the badge on your ARC homepage.
 
